@@ -1,0 +1,26 @@
+on damage:
+    victim is a player
+    attacker is a player
+    damage cause is attack
+    set {combat.%victim%} to now
+    set {combat.%attacker%} to now
+    while {combat.%victim%} is set:
+        set {_timeleft} to 30 - difference between {combat.%victim%} and now's seconds
+        if {_timeleft} > 0:
+            send action bar "&cCombat Log: %{_timeleft}% seconds remaining!" to victim and attacker
+        else:
+            delete {combat.%victim%}
+            delete {combat.%attacker%}
+        wait 1 second
+
+on command:
+    if {combat.%player%} is set:
+        stop
+        cancel event
+        send "&cYou cannot use commands while in combat!" to player
+
+on right click:
+    if {combat.%player%} is set:
+        if player's tool is a trident:
+            cancel event
+            send "&cYou cannot use a trident while in combat!" to player
